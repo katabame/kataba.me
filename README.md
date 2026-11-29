@@ -11,11 +11,17 @@
 * [Mulish](https://github.com/googlefonts/mulish) for font (SIL Open Font License 1.1, see `src/font/Mulish/OFL.txt`)
 * [Font Awesome Free](https://fontawesome.com) for social icons (CC BY 4.0)
 * [Can I use...](https://caniuse.com) for browser support check
+* Chrome / Firefox / [Ladybird](https://ladybird.org) / Safari for browser testing
 * [Zed](https://zed.dev) for code editor
 * [PageSpeed Insights](https://pagespeed.web.dev) for measure performance
 * Claude / Muse for manage project
 * Me for code
 * You for visit
+
+## Terminal view
+`curl kataba.me` などのコマンドラインのクライアント(curl / Wget / HTTPie / xh / PowerShell)でアクセスすると、
+`functions/_middleware.js` がロゴとリンクを色付きのテキストで返します。
+`curl kataba.me/?plain` のように `?plain` を付けると、色(ANSIエスケープ)なしのテキストになります。
 
 ## CSS art
 `src/image/avatar-art.svg`(アバター)と `src/image/header.svg`(拡大表示)は、1px高の `linear-gradient` を縦に並べたCSSアートです。

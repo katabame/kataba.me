@@ -1,6 +1,7 @@
 //- 存在しないURLに返すページ(Cloudflare Pages は dist/404.html を 404 で返す)。
 //- 無いとトップページを 200 で返す(SPA扱い)ので消さないこと。
 //- スタイルはトップページと同じCSS(キャッシュ済み)を使い、専用の指定は not-found.styl に書く。
+include ./_pug/circles
 doctype
 html(lang="en")
 	head
@@ -9,9 +10,7 @@ html(lang="en")
 		meta(name="robots", content="noindex")
 
 	body.not-found.flex-center.flex-column
-		ul.circles(aria-hidden="true")
-			each i in [1,2,3,4,5,6,7,8,9,10]
-				li
+		+circles
 		main.flex-center.flex-column
 			h1 404
 			p This page could not be found.

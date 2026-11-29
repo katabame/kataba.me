@@ -1,0 +1,6 @@
+//- 背景で浮かび上がる丸(装飾なので読み上げない)。トップページと 404 ページで使う
+//- 数を変えるときは、src/style/background.styl の :nth-child() ごとの位置・大きさの指定もあわせて直すこと
+mixin circles
+	ul.circles(aria-hidden="true")
+		each i in [1,2,3,4,5,6,7,8,9,10]
+			li
