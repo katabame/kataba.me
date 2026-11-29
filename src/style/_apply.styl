@@ -1,2 +1,32 @@
+// カスケードレイヤー。後に書いたレイヤーほど優先される(詳細度より先にレイヤーの順で決まる)。
+//   reset      … ブラウザ既定の打ち消し、視差効果を減らす設定(!important は前のレイヤーほど強いので、ここが最優先)
+//   base       … 色の定義、body と見出しなどの基本
+//   utility    … .flex-center などの補助クラス
+//   components … アバター、モーダル、ボタンなどの部品
+//   print      … 印刷用。最後に置くので、詳細度を上げなくても画面用の指定に勝つ
+// ファイルを足したら、ここに追記する(*.styl でまとめて読み込むと、ファイル名の順で優先順位が決まってしまう)
+@layer reset, base, utility, components, print
+
 @require "../font/Mulish/_apply.styl"
-@require "*.styl"
+
+@layer reset
+	@require "@reset.styl"
+
+@layer base
+	@require "@color.styl"
+	@require "background.styl"
+	@require "base.styl"
+
+@layer utility
+	@require "@utility.styl"
+
+@layer components
+	@require "avatar.styl"
+	@require "modal.styl"
+	@require "not-found.styl"
+	@require "shadow.styl"
+	@require "social.styl"
+	@require "theme-toggle.styl"
+
+@layer print
+	@require "print.styl"

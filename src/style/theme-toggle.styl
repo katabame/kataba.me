@@ -2,10 +2,10 @@
 // Tabでフォーカスしたときにページが別の位置(本来の配置先)へスクロールしないようにする
 toggle-box()
 	position: fixed
-	top: 1.5rem
-	right: 1.5rem
-	width: 2.5rem
-	height: 2.5rem
+	inset-block-start: 1.5rem
+	inset-inline-end: 1.5rem
+	inline-size: 2.5rem
+	block-size: 2.5rem
 
 .theme-checkbox
 	toggle-box()
@@ -36,8 +36,8 @@ toggle-box()
 
 	svg
 		grid-area: 1 / 1
-		width: 1em
-		height: 1em
+		inline-size: 1em
+		block-size: 1em
 		transition: color .3s ease
 
 	.icon-sun

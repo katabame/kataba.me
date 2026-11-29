@@ -17,8 +17,8 @@ fade = opacity .2s ease
 	background: none
 	color: #fff
 	overflow: visible
-	max-width: none
-	max-height: none
+	max-inline-size: none
+	max-block-size: none
 
 	opacity: 0
 	transition: fade, overlay .2s ease allow-discrete, display .2s ease allow-discrete
@@ -38,7 +38,7 @@ fade = opacity .2s ease
 .avatar-modal-frame
 	aspect-ratio: art-w / art-h
 	// ビューポートに収まる最大幅: 画面幅の92% と 画面高の92%×縦横比 の小さい方
-	width: min(92vw, 92dvh * art-w / art-h)
+	inline-size: min(92vw, 92dvh * art-w / art-h)
 	border-radius: .5rem
 	box-shadow: 0 0 0 3px var(--red)
 	overflow: hidden
@@ -50,8 +50,8 @@ fade = opacity .2s ease
 
 .avatar-modal-close
 	position: fixed
-	top: calc(1rem + env(safe-area-inset-top, 0px))
-	right: calc(1.25rem + env(safe-area-inset-right, 0px))
+	inset-block-start: calc(1rem + env(safe-area-inset-top, 0px))
+	inset-inline-end: calc(1.25rem + env(safe-area-inset-right, 0px))
 	padding: 0
 	border: 0
 	background: none

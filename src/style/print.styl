@@ -1,39 +1,38 @@
-// 印刷・PDF保存用
-// (このファイルは shadow.styl や social.styl より先に読み込まれるので、
-//  画面用の同じ詳細度のルールに負けないよう、セレクタに :root を付けて詳細度を上げている)
+// 印刷・PDF保存用(_apply.styl で最後のレイヤー print に入るので、画面用の指定より優先される)
 @media print
 	// OSの設定やテーマ切替の状態にかかわらず、ライト配色で印刷する
 	:root
-		color-scheme: light !important
+		color-scheme: light
 
 	// 画面用の操作部品と装飾は出さない
 	.theme-checkbox, .theme-toggle-label, .circles, .avatar-modal
-		display: none !important
+		display: none
 
 	// 1ページに収める(画面の高さに合わせる指定を外す)。
 	// 上下の余白は、はみ出して描かれるリングが切れないよう残す
-	:root body
-		min-height: auto
+	body
+		min-block-size: auto
 
 	// アバターとリングは背景として描いているので、ブラウザの既定(背景は印刷しない)だと消える
-	:root .avatar, :root .avatar-ring::before
+	.avatar, .avatar-ring::before
 		print-color-adjust: exact
 
-	:root .button, :root .avatar
+	.button, .avatar
 		box-shadow: none
 
 	// SNSはアイコンだけだと紙では行き先が分からないので、URLを添えて縦に並べる
-	:root .social
+	.social
 		flex-direction: column
 
-	:root .button
-		width: auto
+	.button
+		inline-size: auto
 		aspect-ratio: auto
-		margin: .25rem 0
+		margin-block: .25rem
+		margin-inline: 0
 		gap: .5rem
 		border: 0
 		background: none
 
-	:root .icon::after
+	.icon::after
 		content: attr(href)
 		font-size: 12pt
