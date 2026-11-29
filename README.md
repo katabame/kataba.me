@@ -43,7 +43,7 @@ Git履歴にある元データ(高精度版)から作り直してください。
 404 ページは `src/404.pug` から `dist/404.html` としてビルドされ、トップページと同じCSSを使います。
 `404.html` が無いと、Cloudflare Pages は存在しないURLにもトップページを 200 で返す(SPA扱い)ので、消さないでください。
 
-SNSリンクは `src/links.json` にあり、トップページ(`.pugrc.mjs` 経由)と curl 向けの表示(`functions/_middleware.js`)の両方で使います。
+SNSリンクは `src/links.json` にあり、トップページ(`.pugrc.cjs` 経由)と curl 向けの表示(`functions/_middleware.js`)の両方で使います。
 
 ## License
 - Code: [MIT License](LICENCE)

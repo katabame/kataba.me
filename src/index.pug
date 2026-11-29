@@ -55,7 +55,7 @@ html(lang="en")
 				| a.k.a. Miaya
 			p.subtitle
 				| CSS Nerd, Living on the Edge
-			//- リンクは src/links.json(.pugrc.mjs 経由。curl 向けの表示と共有)
+			//- リンクは src/links.json(.pugrc.cjs 経由。curl 向けの表示と共有)
 			.social.flex-center.flex-row
 				each link in links
 					+social(link.id, link.url, link.label)

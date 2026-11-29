@@ -1,5 +1,5 @@
 // SNSリンクはトップページ(src/index.pug)と共有する
-import LINKS from "../src/links.json" with { type: "json" };
+import LINKS from "../src/links.json";
 
 const E = "\x1b[";
 const paint = (code, text) => `${E}${code}m${text}${E}0m`;
