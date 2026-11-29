@@ -1,4 +1,8 @@
 # 依存パッケージの更新を、週1回まとめてPRで届ける
+#
+# 注意: stylus は npm のエイリアス(npm:@katabame/stylus)で入れているため、
+# Dependabot は package.json の範囲指定を書き換えない(ロックファイル内の更新に限られる)。
+# 0.6.0 などの新しいバージョンは、手動で npm install --save-dev stylus@npm:@katabame/stylus@^x.y.z する。
 version: 2
 updates:
   - package-ecosystem: npm

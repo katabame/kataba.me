@@ -1,0 +1,21 @@
+// 404 ページ(src/404.pug)専用の指定
+.not-found
+	text-align: center
+
+	h1
+		margin: 0
+		font-size: 4rem
+		color: var(--red)
+
+	p
+		margin-block: .5rem 2rem
+
+	a
+		color: inherit
+		font-weight: bold
+		text-underline-offset: .2em
+
+		&:focus-visible
+			outline: 3px solid var(--red)
+			outline-offset: 4px
+			border-radius: .25rem

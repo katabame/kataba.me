@@ -45,6 +45,8 @@ fade = opacity .2s ease
 	// 4MBあるCSSアートなので、モーダルを開くまで取得しないよう背景画像にする。
 	// (<img loading="lazy"> は、Chromeだと閉じたダイアログ内でもすぐ取得されてしまう)
 	background: #fff url("../image/header.svg") 0 0 / 100% 100% no-repeat
+	// 絵なので強制カラーモードでも色を変えない(SVGの中身にも同じ指定がある)
+	forced-color-adjust: none
 
 .avatar-modal-close
 	position: fixed

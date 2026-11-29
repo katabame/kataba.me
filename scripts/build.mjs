@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 本番ビルド。出力先を空にしてから Parcel でビルドし、static/ の中身
+// 本番ビルド。出力先を空にしてから Parcel でビルド(トップページと 404 ページ)し、static/ の中身
 // (_headers, _routes.json など、ビルド対象ではないが出力先の直下に必要なもの)をコピーする。
 //
 //   npm run build [-- <parcel build のオプション>]     例: npm run build -- --dist-dir /tmp/out
@@ -40,7 +40,7 @@ rmSync(out, { recursive: true, force: true });
 
 // npm 経由でなくても(PATH に node_modules/.bin が無くても)動くよう、Parcel の本体を直接実行する
 const parcelBin = resolve(root, "node_modules/parcel/lib/bin.js");
-const parcel = spawnSync(process.execPath, [parcelBin, "build", "./src/index.pug", "--no-cache", "--no-source-maps", ...args], {
+const parcel = spawnSync(process.execPath, [parcelBin, "build", "./src/index.pug", "./src/404.pug", "--no-cache", "--no-source-maps", ...args], {
 	cwd: root,
 	stdio: "inherit",
 });

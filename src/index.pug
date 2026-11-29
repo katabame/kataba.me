@@ -55,10 +55,10 @@ html(lang="en")
 				| a.k.a. Miaya
 			p.subtitle
 				| CSS Nerd, Living on the Edge
+			//- リンクは src/links.json(.pugrc.mjs 経由。curl 向けの表示と共有)
 			.social.flex-center.flex-row
-				+social("x", "https://x.com/katabame", "X (Twitter)")
-				+social("steam", "https://steamcommunity.com/id/katabame", "Steam")
-				+social("github", "https://github.com/katabame", "GitHub")
+				each link in links
+					+social(link.id, link.url, link.label)
 
 		//- Invoker Commands(commandfor/command)でモーダルとして開く。JS不要
 		//- 未対応のブラウザでは popovertarget が効き、(背後を操作できる)ポップオーバーとして開く

@@ -5,7 +5,7 @@
 		"node": ">=22"
 	},
 	"scripts": {
-		"develop": "parcel serve ./src/index.pug --no-cache --no-source-maps",
+		"develop": "parcel serve ./src/index.pug ./src/404.pug --no-cache --no-source-maps",
 		"build": "node scripts/build.mjs",
 		"optimize:art": "node scripts/optimize-css-art.mjs"
 	},

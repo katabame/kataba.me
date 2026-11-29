@@ -1,0 +1,5 @@
+[
+	{ "id": "x", "name": "X", "label": "X (Twitter)", "url": "https://x.com/katabame" },
+	{ "id": "steam", "name": "Steam", "label": "Steam", "url": "https://steamcommunity.com/id/katabame" },
+	{ "id": "github", "name": "GitHub", "label": "GitHub", "url": "https://github.com/katabame" }
+]

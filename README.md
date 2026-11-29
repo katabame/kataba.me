@@ -36,10 +36,14 @@ npm run optimize:art -- avatar.orig.svg src/image/avatar-art.svg --tolerance=6
 Git履歴にある元データ(高精度版)から作り直してください。
 
 ## Deploy files
-`static/` の中身(`_headers`、`_routes.json`、`404.html`、`robots.txt`、`favicon.ico`、`ogp.jpg`)は、ビルド時に `dist/` 直下へコピーされます。
-`npm run build` は `dist/` を空にしてからビルドします(`npm run build -- --dist-dir <dir>` で出力先を変えられます)。
-`404.html` が無いと、Cloudflare Pages は存在しないURLにもトップページを 200 で返す(SPA扱い)ので、消さないでください。
+`static/` の中身(`_headers`、`_routes.json`、`robots.txt`、`favicon.ico`、`ogp.jpg`)は、ビルド時に `dist/` 直下へコピーされます。
 ハッシュが付かないので、`_headers` の長期キャッシュ(`immutable`)の対象にしないでください。
+`npm run build` は `dist/` を空にしてからビルドします(`npm run build -- --dist-dir <dir>` で出力先を変えられます)。
+
+404 ページは `src/404.pug` から `dist/404.html` としてビルドされ、トップページと同じCSSを使います。
+`404.html` が無いと、Cloudflare Pages は存在しないURLにもトップページを 200 で返す(SPA扱い)ので、消さないでください。
+
+SNSリンクは `src/links.json` にあり、トップページ(`.pugrc.mjs` 経由)と curl 向けの表示(`functions/_middleware.js`)の両方で使います。
 
 ## License
 - Code: [MIT License](LICENCE)

@@ -1,3 +1,6 @@
+// SNSリンクはトップページ(src/index.pug)と共有する
+import LINKS from "../src/links.json" with { type: "json" };
+
 const E = "\x1b[";
 const paint = (code, text) => `${E}${code}m${text}${E}0m`;
 
@@ -15,21 +18,15 @@ const LOGO = [
 ];
 const LOGO_WIDTH = Math.max(...LOGO.map((line) => line.length)) + 2;
 
-const LINKS = [
-	["X", "https://x.com/katabame"],
-	["Steam", "https://steamcommunity.com/id/katabame"],
-	["GitHub", "https://github.com/katabame"],
-];
-
 function render(plain) {
-	const labelWidth = Math.max(...LINKS.map(([k]) => k.length));
+	const labelWidth = Math.max(...LINKS.map(({ name }) => name.length));
 	const colorBar =
 		[40, 41, 42, 43, 44, 45, 46, 47].map((n) => `${E}${n}m  `).join("") + `${E}0m`;
 
 	const info = [
 		paint("1;32", "kataba.me"),
 		"-".repeat("kataba.me".length),
-		...LINKS.map(([k, v]) => `${paint("1;32", k.padEnd(labelWidth))} ${v}`),
+		...LINKS.map(({ name, url }) => `${paint("1;32", name.padEnd(labelWidth))} ${url}`),
 		// カラーバーは色が無いと空白になるだけなので、?plain では出さない
 		...(plain ? [] : ["", colorBar]),
 	];

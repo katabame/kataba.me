@@ -130,8 +130,10 @@ const simplified = rows.map((r) => simplify(expandRow(r), opt.tolerance));
 const gradients = simplified.map((pts) => `linear-gradient(90deg,${toStops(pts).join(",")})`);
 const positions = simplified.map((_, y) => `0 ${y}px`);
 
-const keep = decls.filter((d) => d !== "" && !/^(background-image|background-size|background-position|background-repeat)\b/.test(d));
+const keep = decls.filter((d) => d !== "" && !/^(forced-color-adjust|background-image|background-size|background-position|background-repeat)\b/.test(d));
 const rebuilt = [
+	// 強制カラーモード(Windowsのハイコントラストなど)はグラデーションを取り除くので、絵が消えないよう止める
+	"forced-color-adjust:none",
 	...keep,
 	`background-image:${gradients.join(",")}`,
 	"background-size:100% 1px",

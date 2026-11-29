@@ -4,6 +4,9 @@
 	width: 400px
 	height: 400px
 	background: #e3d4e9 url("../image/avatar-art.svg") 0 0 / 100% 100% no-repeat
+	// 絵なので強制カラーモード(Windowsのハイコントラストなど)でも色を変えない
+	// (CSSアートはグラデーションでできていて、強制カラーでは取り除かれてしまう。SVGの中身にも同じ指定がある)
+	forced-color-adjust: none
 	// zoomはレイアウト上の大きさも縮むので、負マージンやリンク側の寸法指定が要らない
 	zoom: .5
 	transition: rotate .3s ease
@@ -24,10 +27,13 @@
 		width: 224px
 		height: 224px
 		border-radius: 50%
-		background: conic-gradient(from var(--angle) in oklch, var(--red), #b9a8e6, transparent 42%, var(--red))
+		background: conic-gradient(in oklch, var(--red), #b9a8e6, transparent 42%, var(--red))
 		mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px))
-		animation: spin-angle 7s linear infinite
+		// グラデーションの角度ではなく要素ごと回す。リングは円形でマスクも対称なので見た目は同じで、
+		// 毎フレームの再描画が要らず GPU で合成される
+		animation: ring-spin 7s linear infinite
 		pointer-events: none
+		forced-color-adjust: none
 
 .avatar-button
 	display: block
@@ -45,11 +51,6 @@
 		outline: 3px solid var(--red)
 		outline-offset: 1rem
 
-@property --angle
-	syntax: "<angle>"
-	initial-value: 0deg
-	inherits: false
-
-@keyframes spin-angle
+@keyframes ring-spin
 	to
-		--angle: 360deg
+		rotate: 360deg

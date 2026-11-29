@@ -6,6 +6,9 @@
 	width: 5rem
 	aspect-ratio: 1
 	margin: 1rem
+	// 通常は見えないが、強制カラーモード(Windowsのハイコントラストなど)では
+	// 背景と影が消えるので、そのときだけ枠線としてボタンの範囲を示す
+	border: 1px solid transparent
 	transition: box-shadow .5s ease, background .3s ease, color .3s ease
 
 	&:focus-visible
