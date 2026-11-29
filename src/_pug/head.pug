@@ -1,0 +1,11 @@
+//- トップページ(index.pug)と 404 ページ(404.pug)で共通の <head> の内容
+//- (include は中身をそのまま埋め込むので、パスは読み込む側のページ(src/*.pug)からの相対で書く)
+meta(charset="utf-8")
+meta(name="viewport", content="width=device-width,initial-scale=1")
+meta(name="color-scheme", content="light dark")
+meta(name="theme-color", content="#ff0050", media="(prefers-color-scheme: light)")
+meta(name="theme-color", content="#0d0715", media="(prefers-color-scheme: dark)")
+link(rel="icon", type="image/png", href="./image/avatar.png")
+link(rel="apple-touch-icon", href="./image/apple-touch-icon.png")
+link(rel="preload", as="font", type="font/woff2", href="./font/Mulish/latin.woff2", crossorigin)
+link(rel="stylesheet", href="./style/_apply.styl")

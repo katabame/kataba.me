@@ -4,13 +4,9 @@
 doctype
 html(lang="en")
 	head
-		meta(charset="utf-8")
-		meta(name="viewport", content="width=device-width,initial-scale=1")
-		meta(name="robots", content="noindex")
-		meta(name="color-scheme", content="light dark")
+		include ./_pug/head
 		title 404 Not Found - kataba.me
-		link(rel="icon", type="image/png", href="./image/avatar.png")
-		link(rel="stylesheet", href="./style/_apply.styl")
+		meta(name="robots", content="noindex")
 
 	body.not-found.flex-center.flex-column
 		ul.circles(aria-hidden="true")

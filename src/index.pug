@@ -4,13 +4,9 @@ include ./_pug/icons
 doctype
 html(lang="en")
 	head
-		meta(charset="utf-8")
-		meta(name="viewport", content="width=device-width,initial-scale=1")
-		meta(name="theme-color", content="#ff0050", media="(prefers-color-scheme: light)")
-		meta(name="theme-color", content="#0d0715", media="(prefers-color-scheme: dark)")
+		include ./_pug/head
 		title kataba.me
 		meta(name="description", content=DESCRIPTION)
-		meta(name="color-scheme", content="light dark")
 		link(rel="canonical", href="https://kataba.me/")
 		meta(property="og:type", content="website")
 		meta(property="og:url", content="https://kataba.me/")
@@ -28,16 +24,13 @@ html(lang="en")
 		meta(name="twitter:image", content="https://kataba.me/ogp.jpg")
 		meta(name="twitter:image:alt", content=ART_ALT)
 
-		link(rel="icon", type="image/png", href="./image/avatar.png")
-		link(rel="apple-touch-icon", href="./image/apple-touch-icon.png")
-		link(rel="preload", as="font", type="font/woff2", href="./font/Mulish/latin.woff2", crossorigin)
 		//- アバターの絵は avatar.styl で背景画像として読み込むので、CSSより先に取りに行かせる
 		link(rel="preload", as="image", type="image/svg+xml", href="./image/avatar-art.svg")
-		link(rel="stylesheet", href="./style/_apply.styl")
 
 	body.flex-center.flex-column
 		//- 読み上げ名は操作対象のチェックボックスに付ける(<label> に aria-label を付けるのはARIAで禁止)
-		input#theme-toggle.theme-checkbox(type="checkbox", aria-label="Switch color theme")
+		//- オンは「OSの設定と反対のテーマ」という意味なので、名前もそのとおりにする(JSなしでは今のテーマを読み上げに出せない)
+		input#theme-toggle.theme-checkbox(type="checkbox", aria-label="Use the opposite of the system color theme")
 		label.theme-toggle-label.no-select(for="theme-toggle")
 			+icon("sun")(class="icon-sun")
 			+icon("moon")(class="icon-moon")
