@@ -38,7 +38,7 @@ html(lang="en")
 	body.flex-center.flex-column
 		//- 読み上げ名は操作対象のチェックボックスに付ける(<label> に aria-label を付けるのはARIAで禁止)
 		input#theme-toggle.theme-checkbox(type="checkbox", aria-label="Switch color theme")
-		label.theme-toggle-label.flex-center.no-select(for="theme-toggle")
+		label.theme-toggle-label.no-select(for="theme-toggle")
 			+icon("sun")(class="icon-sun")
 			+icon("moon")(class="icon-moon")
 		ul.circles(aria-hidden="true")

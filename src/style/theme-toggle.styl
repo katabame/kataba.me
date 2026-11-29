@@ -27,17 +27,21 @@ toggle-box()
 	&:active
 		scale: .94
 
+	// 太陽と月を同じ位置に重ね、表示中のテーマに合わない方を透明にする
+	// (light-dark() は color-scheme に従うので、OSの設定にもトグルにも追従する。色の定義は @color.styl)
+	display: grid
+	place-items: center
+
 	svg
+		grid-area: 1 / 1
 		width: 1em
 		height: 1em
+		transition: color .3s ease
 
-	// 太陽は明るい表示、月は暗い表示のときだけ出るので、色は固定でよい(定義は @color.styl)
-	.icon-moon
-		display: none
-		color: var(--moon)
 	.icon-sun
-		display: block
-		color: var(--sun)
+		color: light-dark(var(--sun), transparent)
+	.icon-moon
+		color: light-dark(transparent, var(--moon))
 
 .theme-checkbox:focus-visible + .theme-toggle-label
 	outline: 3px solid var(--red)
@@ -47,20 +51,3 @@ toggle-box()
 	.theme-toggle-label:hover
 		scale: 1.12
 		box-shadow: 0 4px 14px rgb(0 0 0 / .25)
-
-// 実際に暗い表示のときは月を見せる
-// (OSがダークでトグルOFF、またはOSがライトでトグルON)
-show-moon()
-	.theme-toggle-label
-		.icon-moon
-			display: block
-		.icon-sun
-			display: none
-
-@media (prefers-color-scheme: dark)
-	html:not(:has(#theme-toggle:checked))
-		show-moon()
-
-@media not (prefers-color-scheme: dark)
-	html:has(#theme-toggle:checked)
-		show-moon()
