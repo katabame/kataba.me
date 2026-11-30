@@ -1,0 +1,110 @@
+# CLAUDE.md
+
+kataba.me(katabame Ayame の個人サイト)。Pug + Stylus を Parcel でビルドし、Cloudflare Pages で配信する1ページのサイト。
+コードのコメントとドキュメントは日本語で書く。インデントはタブ(`.editorconfig`)。
+
+## 大前提
+
+- **ページ側で JavaScript を使わない。** HTML と CSS だけで完結させる(テーマ切替は checkbox + `:has()`、モーダルは `<dialog>` + Invoker Commands)。
+  - JS が必要な案(テーマ状態の保存、`theme-color` をトグルに追従させる、など)は提案しない。
+  - CSP に `script-src` は無い。Cloudflare の Web Analytics や Speed Brain も、同じ理由で無効にしてある。
+  - サーバー側の `functions/_middleware.js`(Cloudflare Pages Functions)は対象外。
+- **インラインのスタイルも使わない。** CSP は `style-src 'self'`。`style` 属性や `<style>` を HTML に書くと、本番で効かなくなる。
+  - 例外は CSS アートの SVG の中の `style` 属性。画像として読み込まれるので CSP の影響を受けない(Chrome・Firefox・Safari で確認済み)。
+- 意図して据え置いているもの(改善案として挙げない):
+  - HSTS の preload 条件(Cloudflare ダッシュボード側の設定)
+  - OGP 画像の縦横比(1700×1080)
+
+## コマンド
+
+```sh
+npm run develop                          # 開発サーバー(index と 404 の両方)
+npm run build                            # dist/ を空にしてからビルドし、static/ をコピーする
+npm run build -- --dist-dir <dir>        # 出力先を変える(確認用のビルドはスクラッチ領域などに出す)
+npm run optimize:art -- <in> <out> --tolerance=6   # CSS アートの軽量化(README 参照)
+```
+
+- Node は 22 以上(`.node-version` は Cloudflare Pages 用)。
+- `npm run build` の追加の引数は Parcel に渡る(`scripts/build.mjs`)。出力先の消去は、プロジェクト内では `dist/` の中だけに制限している。
+
+## 構成
+
+- `src/index.pug`、`src/404.pug`: Parcel のエントリ。
+  - `404.pug` は Cloudflare Pages が存在しない URL に 404 で返すページ。消すと、全パスがトップページを 200 で返す(SPA 扱い)。
+- `src/_pug/`:
+  - `head.pug`: 両ページで共通の `<head>`。
+  - `icons.pug`: Font Awesome の SVG と `+social`。
+  - `circles.pug`: `+circles`。
+  - **`include` は中身をそのまま埋め込むので、中のパスは読み込む側のページ(`src/*.pug`)からの相対で書く。**
+- `src/links.json`: SNS リンク。Pug(`.pugrc.cjs` の `locals`)と curl 向けの表示(`functions/_middleware.js`)の両方で使う。
+- `src/style/_apply.styl`: スタイルの入口。後述のカスケードレイヤーに、各ファイルを明示して割り当てる。
+- `src/image/avatar-art.svg`、`header.svg`: CSS アート(1px 高の `linear-gradient` を縦に並べ、SVG の `foreignObject` に入れたもの)。
+- `functions/_middleware.js`: curl / Wget / HTTPie / xh / PowerShell からの `/` に、色付きテキストを返す(`?plain` で色なし)。
+- `static/`: そのまま `dist/` 直下にコピーされる(`_headers`、`_routes.json`、`robots.txt`、`favicon.ico`、`ogp.jpg`)。
+
+## スタイルの決まりごと
+
+- **カスケードレイヤー:** `_apply.styl` で、`reset → base → utility → components → print` の順に割り当てている。
+  - 新しい `.styl` を作ったら `_apply.styl` に追記する。`*.styl` でまとめて読み込むと、ファイル名の順で優先順位が決まってしまう。
+  - 印刷用は最後の `print` レイヤーにあるので、詳細度を上げたり `!important` を使ったりしなくても画面用の指定に勝つ。
+  - `!important` は、`@reset.styl` の「視差効果を減らす」設定だけ。前のレイヤーの `!important` ほど強いので、これが最優先になる。
+  - 最終的な CSS には `@layer reset, base, …;` の宣言行が出ないが、正常。lightningcss が、ブロックの並びが宣言と同じなので省いている。
+- **論理プロパティを使う:** `inset-block-start`、`inline-size`、`margin-block-start` など。`top`、`width`、`margin-top` などの物理プロパティは使わない。
+- **新しい CSS 構文をそのまま書く。** @katabame/stylus なら通る。`unquote()` や文字列での組み立てで回避しない。
+  - 例: `rgb(0 0 0 / .5)`、`rgb(from var(--c) r g b / …)`、`min(92vw, 92dvh * a / b)`、`conic-gradient(in oklch, …)`、`@media not (…)`、`:is([open], :popover-open)`
+- **色の定義は `@color.styl` に集める。** ライト/ダークは `light-dark()` で書く。
+- **テーマ切替:** トグルのオンは「OS の設定と反対のテーマ」を意味する(`color-scheme` を反転)。アイコンは太陽と月を重ね、`light-dark()` で合わない方を透明にしている。
+- **アクセシビリティ:**
+  - 絵(アバター、リング、拡大表示の枠)には `forced-color-adjust: none` を付ける。強制カラーモードではグラデーションが取り除かれ、CSS アートが消えるため。
+  - ボタンには `border: 1px solid transparent` を付ける(強制カラーモードでだけ枠線として見える)。
+  - `<label>` に `aria-label` を付けるのは ARIA で禁止されているので、読み上げ名はチェックボックスに付ける。
+- **モーダル:** `<dialog popover closedby="any">` を、Invoker Commands(`commandfor` / `command`)で開く。未対応のブラウザでは `popovertarget` によりポップオーバーとして開くので、スタイルは `[open]` と `:popover-open` の両方に当てる(`:is()` は寛容なセレクタリストなので1つにまとめられる)。
+- **拡大表示の絵(`header.svg`、約3MB):** 背景画像にして、モーダルを開くまで取得させない。`<img loading="lazy">` は、Chrome だと閉じたダイアログの中でもすぐに取得される。
+- **アニメーション:** 再描画の要らない `rotate` / `translate` / `opacity` を優先する。
+  - 背景の丸の `border-radius`(四角→丸の演出)だけは、ユーザーの意向で残している。
+
+## CSS アート
+
+- `scripts/optimize-css-art.mjs` で軽量化する。今の許容誤差はどちらも 6。
+- 最適化済みのファイルを再入力すると画質が落ちるので、スクリプトは止まる。作り直すときは Git 履歴の元データから。
+- 出力には必ず `forced-color-adjust:none` が付く。SVG の中身にも必要なため。
+
+## 依存関係(@katabame/stylus)
+
+- Stylus はユーザーがメンテナンスしているフォーク。`package.json` では npm のエイリアス(`"stylus": "npm:@katabame/stylus@^x"`)で入れ、`overrides` の `"stylus": "$stylus"` で Parcel の transformer が持つ本家 Stylus も置き換えている。
+- Dependabot はエイリアスの範囲指定を書き換えないので、フォークの更新は手動で行う(`npm install --save-dev stylus@npm:@katabame/stylus@^x.y.z`)。
+- Parcel 経由でだけ出る不具合がある。Parcel は描画の前に依存関係の解析(deps-resolver)を行うので、CLI で通っても Parcel で止まることがある。
+  - 過去の例: 0.5.0 のパースキャッシュの不具合、0.5.1 のブロックのない `@layer` の不具合。
+  - フォークの不具合を見つけたら、kataba.me 側では回避策を入れ、ユーザーに修正用のハンドオフ(再現手順・原因・修正方針・テスト・完了条件)を渡す。
+- `.pugrc.cjs` は CommonJS で書く。`.mjs` だと Parcel が実験的な ES モジュール読み込みを使う。
+
+## Cloudflare Pages
+
+- push すると main がデプロイされる。ビルドの成否は `gh api repos/katabame/kataba.me/commits/<sha>/check-runs` の「Cloudflare Pages」で確認できる。
+- **Functions は wrangler 3.114 でバンドルされる。** その esbuild は `import … with { type: "json" }` を解釈できないので、JSON は属性なしで `import` する。
+- Functions が動くのは `/` だけ(`static/_routes.json`)。ほかのパスは静的ファイルがそのまま返る。
+- `_headers` は Functions が生成したレスポンスには付かない。必要なヘッダーは `_middleware.js` で付ける。
+- `static/` のファイルはハッシュが付かないので、`_headers` の長期キャッシュ(`immutable`)の対象にしない。
+- `ogp.jpg` は他サイトから表示されるので、`Cross-Origin-Resource-Policy` を外している。
+
+## 確認の手順
+
+変更したら、ビルドして **Chrome・Firefox・Ladybird** の3つで確認する。Safari は手元に無いので、必要ならユーザーに頼む。
+
+- 確認用のビルドは `npm run build -- --dist-dir <スクラッチ領域>` で出す。
+- `python3 -m http.server <port> --directory <dist>` で配信する。HTML が `/xxx.css` の絶対パスを使うので、サブディレクトリに置くと CSS が読めない。
+- 各ブラウザのヘッドレス実行:
+  - Chrome: `google-chrome --headless --screenshot=<png> --window-size=W,H --virtual-time-budget=3000 <url>`
+    - 強制カラーや印刷などは、CDP(`--remote-debugging-port`)で `Emulation.setEmulatedMedia` / `Page.printToPDF` を使う。
+  - Firefox: `firefox --headless --no-remote --profile <空のディレクトリ> --window-size=W,H --screenshot <png> <url>`
+    - 動きを止めるには、プロフィールの `user.js` に `user_pref("ui.prefersReducedMotion", 1);` を書く。
+  - Ladybird: `ladybird --headless=screenshot --temporary-profile --window-width W --window-height H --screenshot-delay 3 --screenshot-path <png> <url>`
+    - 操作が必要なときは、`/opt/ladybird/bin/WebDriver --headless --port 9515` を起動し、W3C WebDriver で操作する。
+- 見た目を変えないつもりの変更は、「視差効果を減らす」設定で動きを止め、本番(https://kataba.me)と手元のビルドのスクリーンショットを画素単位で比べる(`magick compare -metric AE`)。
+  - 比べる状態: 通常 / ダーク / テーマ切替オン / モーダル表示中 / 404 / 印刷
+- ヘッドレス Chrome の仮想時間ではトランジションが進まない。途中の値で止まるので、状態を比べるときは注入した CSS で `transition: none` にする。
+
+## Git
+
+- コミットとプッシュは、ユーザーに頼まれたときだけ行う。main に直接コミットする。
+- コミットメッセージは英語で、`Update:` / `Fix:` などの接頭辞を付ける。
