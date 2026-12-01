@@ -52,18 +52,14 @@ fade = opacity .2s ease
 	position: fixed
 	inset-block-start: calc(1rem + env(safe-area-inset-top, 0px))
 	inset-inline-end: calc(1.25rem + env(safe-area-inset-right, 0px))
-	padding: 0
-	border: 0
-	background: none
 	color: #fff
-	font: inherit
 	font-size: 2rem
 	line-height: 1
-	cursor: pointer
 
 	&:focus-visible
-		outline: 2px solid #fff
-		outline-offset: 4px
+		// 枠は base.styl。暗い背景の上なので白く細くする
+		outline-width: 2px
+		outline-color: #fff
 		border-radius: .25rem
 
 // モーダル表示中はテーマ切替を隠す(×ボタンと重なるため)

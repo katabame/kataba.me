@@ -5,6 +5,20 @@ body
 	transition: background .3s ease, color .3s ease
 
 // 背景で浮かび上がる丸(マークアップは src/_pug/circles.pug の +circles。数を変えるときは両方直す)
+// 1つずつ「横位置 大きさ 遅れ 周期」。既定値と同じ遅れ・周期は出力しない
+circle-delay = 0s
+circle-dur = 25s
+circles = (25% 80px 0s 25s),
+	(10% 20px 2s 12s),
+	(70% 20px 4s 25s),
+	(40% 60px 0s 18s),
+	(65% 20px 0s 25s),
+	(75% 110px 3s 25s),
+	(35% 150px 7s 25s),
+	(50% 25px 15s 45s),
+	(20% 15px 2s 35s),
+	(85% 150px 0s 11s)
+
 .circles
 	z-index: -1
 	position: fixed
@@ -21,58 +35,22 @@ body
 		inset-inline-start: var(--x)
 		inset-block-end: -150px
 		background: var(--circle)
-		animation: rise var(--dur, 25s) linear var(--delay, 0s) infinite
+		animation: rise var(--dur, circle-dur) linear var(--delay, circle-delay) infinite
 
-		&:nth-child(1)
-			--x: 25%
-			--size: 80px
-
-		&:nth-child(2)
-			--x: 10%
-			--size: 20px
-			--delay: 2s
-			--dur: 12s
-
-		&:nth-child(3)
-			--x: 70%
-			--size: 20px
-			--delay: 4s
-
-		&:nth-child(4)
-			--x: 40%
-			--size: 60px
-			--dur: 18s
-
-		&:nth-child(5)
-			--x: 65%
-			--size: 20px
-
-		&:nth-child(6)
-			--x: 75%
-			--size: 110px
-			--delay: 3s
-
-		&:nth-child(7)
-			--x: 35%
-			--size: 150px
-			--delay: 7s
-
-		&:nth-child(8)
-			--x: 50%
-			--size: 25px
-			--delay: 15s
-			--dur: 45s
-
-		&:nth-child(9)
-			--x: 20%
-			--size: 15px
-			--delay: 2s
-			--dur: 35s
-
-		&:nth-child(10)
-			--x: 85%
-			--size: 150px
-			--dur: 11s
+		// カスタムプロパティの値では c[0] のような添字が使えない(そのまま出力される)ので、
+		// いったん変数に入れてから使う
+		for c, i in circles
+			x = c[0]
+			size = c[1]
+			delay = c[2]
+			dur = c[3]
+			&:nth-child({i + 1})
+				--x: x
+				--size: size
+				if delay != circle-delay
+					--delay: delay
+				if dur != circle-dur
+					--dur: dur
 
 @keyframes rise
 	0%

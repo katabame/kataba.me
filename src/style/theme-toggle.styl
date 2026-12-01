@@ -45,6 +45,8 @@ toggle-box()
 	.icon-moon
 		color: light-dark(transparent, var(--moon))
 
+// フォーカスされるのは透明なチェックボックスなので、枠は見えているラベルの方に描く
+// (base.styl の :focus-visible は当たらないので、同じ色・太さをここでも指定する)
 .theme-checkbox:focus-visible + .theme-toggle-label
 	outline: 3px solid var(--red)
 	outline-offset: 3px

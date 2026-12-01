@@ -57,6 +57,8 @@ npm run optimize:art -- <in> <out> --tolerance=6   # CSS アートの軽量化(R
 - **アクセシビリティ:**
   - 絵(アバター、リング、拡大表示の枠)には `forced-color-adjust: none` を付ける。強制カラーモードではグラデーションが取り除かれ、CSS アートが消えるため。
   - ボタンには `border: 1px solid transparent` を付ける(強制カラーモードでだけ枠線として見える)。
+  - フォーカス枠は `base.styl` の `:focus-visible` に1つだけ書き、部品側では違い(`outline-offset` など)だけを上書きする。テーマ切替は、透明なチェックボックスではなくラベルに枠を描くので、別に指定している。
+  - `<button>` の既定の見た目(余白・枠線・背景・文字色・カーソル)は `@reset.styl` で打ち消してある。部品側で繰り返さない。
   - `<label>` に `aria-label` を付けるのは ARIA で禁止されているので、読み上げ名はチェックボックスに付ける。
 - **モーダル:** `<dialog popover closedby="any">` を、Invoker Commands(`commandfor` / `command`)で開く。未対応のブラウザでは `popovertarget` によりポップオーバーとして開くので、スタイルは `[open]` と `:popover-open` の両方に当てる(`:is()` は寛容なセレクタリストなので1つにまとめられる)。
 - **拡大表示の絵(`header.svg`、約3MB):** 背景画像にして、モーダルを開くまで取得させない。`<img loading="lazy">` は、Chrome だと閉じたダイアログの中でもすぐに取得される。
@@ -76,6 +78,7 @@ npm run optimize:art -- <in> <out> --tolerance=6   # CSS アートの軽量化(R
 - Parcel 経由でだけ出る不具合がある。Parcel は描画の前に依存関係の解析(deps-resolver)を行うので、CLI で通っても Parcel で止まることがある。
   - 過去の例: 0.5.0 のパースキャッシュの不具合、0.5.1 のブロックのない `@layer` の不具合。
   - フォークの不具合を見つけたら、kataba.me 側では回避策を入れ、ユーザーに修正用のハンドオフ(再現手順・原因・修正方針・テスト・完了条件)を渡す。
+- カスタムプロパティの値に `[` があると、Stylus は値を評価せずそのまま出力する(`--list: [1, 2, 3]` のような値のための仕様)。`c[0]` のような添字は、いったん変数に入れてから使う(例: `background.styl` の丸の生成)。
 - `.pugrc.cjs` は CommonJS で書く。`.mjs` だと Parcel が実験的な ES モジュール読み込みを使う。
 
 ## Cloudflare Pages
