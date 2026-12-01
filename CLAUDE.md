@@ -78,7 +78,6 @@ npm run optimize:art -- <in> <out> --tolerance=6   # CSS アートの軽量化(R
 - Parcel 経由でだけ出る不具合がある。Parcel は描画の前に依存関係の解析(deps-resolver)を行うので、CLI で通っても Parcel で止まることがある。
   - 過去の例: 0.5.0 のパースキャッシュの不具合、0.5.1 のブロックのない `@layer` の不具合。
   - フォークの不具合を見つけたら、kataba.me 側では回避策を入れ、ユーザーに修正用のハンドオフ(再現手順・原因・修正方針・テスト・完了条件)を渡す。
-- カスタムプロパティの値に `[` があると、Stylus は値を評価せずそのまま出力する(`--list: [1, 2, 3]` のような値のための仕様)。`c[0]` のような添字は、いったん変数に入れてから使う(例: `background.styl` の丸の生成)。
 - `.pugrc.cjs` は CommonJS で書く。`.mjs` だと Parcel が実験的な ES モジュール読み込みを使う。
 
 ## Cloudflare Pages

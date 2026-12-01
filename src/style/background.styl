@@ -37,20 +37,14 @@ circles = (25% 80px 0s 25s),
 		background: var(--circle)
 		animation: rise var(--dur, circle-dur) linear var(--delay, circle-delay) infinite
 
-		// カスタムプロパティの値では c[0] のような添字が使えない(そのまま出力される)ので、
-		// いったん変数に入れてから使う
 		for c, i in circles
-			x = c[0]
-			size = c[1]
-			delay = c[2]
-			dur = c[3]
 			&:nth-child({i + 1})
-				--x: x
-				--size: size
-				if delay != circle-delay
-					--delay: delay
-				if dur != circle-dur
-					--dur: dur
+				--x: c[0]
+				--size: c[1]
+				if c[2] != circle-delay
+					--delay: c[2]
+				if c[3] != circle-dur
+					--dur: c[3]
 
 @keyframes rise
 	0%
