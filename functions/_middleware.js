@@ -3,6 +3,9 @@ import LINKS from "../src/links.json";
 
 const E = "\x1b[";
 const paint = (code, text) => `${E}${code}m${text}${E}0m`;
+// OSC 8 のハイパーリンク。対応するターミナルでは text がクリックで url に飛ぶリンクになる
+// (未対応のターミナルでは、たいてい text だけが表示される)
+const hyperlink = (url, text) => `\x1b]8;;${url}\x1b\\${text}\x1b]8;;\x1b\\`;
 
 // カタバミ(ハート形の3枚葉)のロゴ。「\」は JS 文字列用に「\\」と書いています
 const LOGO = [
@@ -26,7 +29,10 @@ function render(plain) {
 	const info = [
 		paint("1;32", "kataba.me"),
 		"-".repeat("kataba.me".length),
-		...LINKS.map(({ name, url }) => `${paint("1;32", name.padEnd(labelWidth))} ${url}`),
+		// 色付きではハンドル名だけをリンクにして出す。?plain はリンクにできないので URL をそのまま出す
+		...LINKS.map(({ name, handle, url }) =>
+			`${paint("1;32", name.padEnd(labelWidth))} ${plain ? url : hyperlink(url, paint("4", handle))}`,
+		),
 		// カラーバーは色が無いと空白になるだけなので、?plain では出さない
 		...(plain ? [] : ["", colorBar]),
 	];
