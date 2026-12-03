@@ -3,7 +3,6 @@
 // Invoker Commands 未対応のブラウザでは popover として開くので、[open] と :popover-open の両方に当てる。
 // :is() は中の知らないセレクタだけを無視する(寛容なセレクタリスト)ので、
 // :popover-open を知らないブラウザでもルール全体は無効にならない。
-open = ":is([open], :popover-open)"
 
 art-w = 1700  // CSSアート(image/header.svg)の描画サイズ
 art-h = 1080
@@ -28,12 +27,12 @@ fade = opacity .2s ease
 		opacity: 0
 		transition: fade
 
-	&{open}, &{open}::backdrop
-		opacity: 1
+	&:is([open], :popover-open)
+		&, &::backdrop
+			opacity: 1
 
-	@starting-style
-		&{open}, &{open}::backdrop
-			opacity: 0
+			@starting-style
+				opacity: 0
 
 .avatar-modal-frame
 	aspect-ratio: art-w / art-h
@@ -63,5 +62,5 @@ fade = opacity .2s ease
 		border-radius: .25rem
 
 // モーダル表示中はテーマ切替を隠す(×ボタンと重なるため)
-html:has(.avatar-modal{open}) .theme-toggle-label
+html:has(.avatar-modal:is([open], :popover-open)) .theme-toggle-label
 	visibility: hidden

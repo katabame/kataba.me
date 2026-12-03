@@ -26,6 +26,12 @@ toggle-box()
 	transition: background .3s ease, color .3s ease, scale .2s ease, box-shadow .2s ease
 	z-index: 100
 
+	@media (hover: hover)
+		&:hover
+			scale: 1.12
+			box-shadow: 0 4px 14px rgb(0 0 0 / .25)
+
+	// 押している間は :hover にも当たるので、後に書いて優先させる
 	&:active
 		scale: .94
 
@@ -50,8 +56,3 @@ toggle-box()
 .theme-checkbox:focus-visible + .theme-toggle-label
 	outline: 3px solid var(--red)
 	outline-offset: 3px
-
-@media (hover: hover)
-	.theme-toggle-label:hover
-		scale: 1.12
-		box-shadow: 0 4px 14px rgb(0 0 0 / .25)
