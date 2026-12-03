@@ -1,5 +1,5 @@
 [
-	{ "id": "x", "name": "X", "label": "X (Twitter)", "handle": "katabame", "url": "https://x.com/katabame" },
-	{ "id": "steam", "name": "Steam", "label": "Steam", "handle": "katabame", "url": "https://steamcommunity.com/id/katabame" },
-	{ "id": "github", "name": "GitHub", "label": "GitHub", "handle": "katabame", "url": "https://github.com/katabame" }
+	{ "id": "x", "name": "X", "label": "X (Twitter)", "handle": "@katabame", "url": "https://x.com/katabame" },
+	{ "id": "steam", "name": "Steam", "label": "Steam", "handle": "id/katabame", "url": "https://steamcommunity.com/id/katabame" },
+	{ "id": "github", "name": "GitHub", "label": "GitHub", "handle": "@katabame", "url": "https://github.com/katabame" }
 ]
