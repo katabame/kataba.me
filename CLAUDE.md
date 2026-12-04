@@ -54,12 +54,14 @@ npm run optimize:art -- <in> <out> --tolerance=6   # CSS アートの軽量化(R
   - 例: `rgb(0 0 0 / .5)`、`rgb(from var(--c) r g b / …)`、`min(92vw, 92dvh * a / b)`、`conic-gradient(in oklch, …)`、`@media not (…)`、`:is([open], :popover-open)`
 - **色の定義は `@color.styl` に集める。** ライト/ダークは `light-dark()` で書く。
 - **テーマ切替:** トグルのオンは「OS の設定と反対のテーマ」を意味する(`color-scheme` を反転)。アイコンは太陽と月を重ね、`light-dark()` で合わない方を透明にしている。
+- **言語切替:** 英語と日本語の文言を両方 HTML に入れ(`index.pug` の `+t(en, ja)`)、`#lang-toggle` の状態で片方を `display: none` にする(`toggle.styl`)。ページは分けない(ユーザーの意向)。
+  - `aria-label` は切り替えられないので、読み上げ名は `.visually-hidden` の中に `+t` で書く。
 - **アクセシビリティ:**
   - 絵(アバター、リング、拡大表示の枠)には `forced-color-adjust: none` を付ける。強制カラーモードではグラデーションが取り除かれ、CSS アートが消えるため。
   - ボタンには `border: 1px solid transparent` を付ける(強制カラーモードでだけ枠線として見える)。
-  - フォーカス枠は `base.styl` の `:focus-visible` に1つだけ書き、部品側では違い(`outline-offset` など)だけを上書きする。テーマ切替は、透明なチェックボックスではなくラベルに枠を描くので、別に指定している。
+  - フォーカス枠は `base.styl` の `:focus-visible` に1つだけ書き、部品側では違い(`outline-offset` など)だけを上書きする。右上の切替ボタンは、透明なチェックボックスではなくラベルに枠を描くので、別に指定している。
   - `<button>` の既定の見た目(余白・枠線・背景・文字色・カーソル)は `@reset.styl` で打ち消してある。部品側で繰り返さない。
-  - `<label>` に `aria-label` を付けるのは ARIA で禁止されているので、読み上げ名はチェックボックスに付ける。
+  - `<label>` に `aria-label` を付けるのは ARIA で禁止されているので、読み上げ名はチェックボックスに付けるか、ラベルの中に文字で入れる。
 - **モーダル:** `<dialog popover closedby="any">` を、Invoker Commands(`commandfor` / `command`)で開く。未対応のブラウザでは `popovertarget` によりポップオーバーとして開くので、スタイルは `[open]` と `:popover-open` の両方に当てる(`:is()` は寛容なセレクタリストなので1つにまとめられる)。
 - **拡大表示の絵(`header.svg`、約3MB):** 背景画像にして、モーダルを開くまで取得させない。`<img loading="lazy">` は、Chrome だと閉じたダイアログの中でもすぐに取得される。
 - **アニメーション:** 再描画の要らない `rotate` / `translate` / `opacity` を優先する。
@@ -101,7 +103,7 @@ npm run optimize:art -- <in> <out> --tolerance=6   # CSS アートの軽量化(R
   - Firefox: `firefox --headless --no-remote --profile <空のディレクトリ> --window-size=W,H --screenshot <png> <url>`
     - 動きを止めるには、プロフィールの `user.js` に `user_pref("ui.prefersReducedMotion", 1);` を書く。
   - Ladybird: `ladybird --headless=screenshot --temporary-profile --window-width W --window-height H --screenshot-delay 3 --screenshot-path <png> <url>`
-    - 操作が必要なときは、`/opt/ladybird/bin/WebDriver --headless --port 9515` を起動し、W3C WebDriver で操作する。
+    - 操作が必要なときは、`/opt/ladybird/bin/ladybird-driver --headless --port 9515` を起動し、W3C WebDriver で操作する。
 - 見た目を変えないつもりの変更は、「視差効果を減らす」設定で動きを止め、本番(https://kataba.me)と手元のビルドのスクリーンショットを画素単位で比べる(`magick compare -metric AE`)。
   - 比べる状態: 通常 / ダーク / テーマ切替オン / モーダル表示中 / 404 / 印刷
 - ヘッドレス Chrome の仮想時間ではトランジションが進まない。途中の値で止まるので、状態を比べるときは注入した CSS で `transition: none` にする。

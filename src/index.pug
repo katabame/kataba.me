@@ -2,6 +2,13 @@ include ./_pug/icons
 include ./_pug/circles
 - var DESCRIPTION = "katabame Ayame (a.k.a. Miaya) - CSS nerd, living on the edge. Find me on X, Steam and GitHub."
 - var ART_ALT = "Illustration of katabame: a red-haired girl with white wings"
+- var ART_ALT_JA = "katabame のイラスト: 白い翼が生えた赤い髪の女の子"
+
+//- 英語と日本語の文言。どちらを表示するかは toggle.styl で切り替える(aria-label は切り替えられないので使わない)
+mixin t(en, ja)
+	span(lang="en")= en
+	span(lang="ja")= ja
+
 doctype
 html(lang="en")
 	head
@@ -29,24 +36,32 @@ html(lang="en")
 		link(rel="preload", as="image", type="image/svg+xml", href="./image/avatar-art.svg")
 
 	body.flex-center.flex-column
-		//- 読み上げ名は操作対象のチェックボックスに付ける(<label> に aria-label を付けるのはARIAで禁止)
-		//- オンは「OSの設定と反対のテーマ」という意味なので、名前もそのとおりにする(JSなしでは今のテーマを読み上げに出せない)
-		input#theme-toggle.theme-checkbox(type="checkbox", aria-label="Use the opposite of the system color theme")
-		label.theme-toggle-label.no-select(for="theme-toggle")
+		//- 言語の切替。オンで日本語。読み上げ名は表示している文字(EN JA)を含める
+		input#lang-toggle.toggle-checkbox.lang-toggle(type="checkbox", aria-label="EN JA: 日本語で表示 (Show in Japanese)")
+		label.toggle-label.lang-toggle.no-select(for="lang-toggle")
+			span.lang-en EN
+			span.lang-ja JA
+		//- テーマの切替。オンは「OSの設定と反対のテーマ」という意味なので、名前もそのとおりにする(JSなしでは今のテーマを読み上げに出せない)
+		input#theme-toggle.toggle-checkbox.theme-toggle(type="checkbox")
+		label.toggle-label.theme-toggle.no-select(for="theme-toggle")
+			span.visually-hidden
+				+t("Use the opposite of the system color theme", "OS の設定と反対の配色にする")
 			+icon("sun")(class="icon-sun")
 			+icon("moon")(class="icon-moon")
 		+circles
 
 		main.flex-center.flex-column
 			.avatar-ring.no-select
-				button.avatar-button(type="button", commandfor="avatar-zoom", command="show-modal", popovertarget="avatar-zoom", aria-label="View illustration")
+				button.avatar-button(type="button", commandfor="avatar-zoom", command="show-modal", popovertarget="avatar-zoom")
+					span.visually-hidden
+						+t("View illustration", "イラストを拡大表示")
 					//- 絵(image/avatar-art.svg)は avatar.styl で背景として読み込む
 					.avatar
 			h1 katabame Ayame
 			p
-				| a.k.a. Miaya
+				+t("a.k.a. Miaya", "別名 Miaya")
 			p.subtitle
-				| CSS Nerd, Living on the Edge
+				+t("CSS Nerd, Living on the Edge", "最先端を生きる CSS オタク")
 			//- リンクは src/links.json(.pugrc.cjs 経由。curl 向けの表示と共有)
 			.social.flex-center.flex-row
 				each link in links
@@ -55,7 +70,12 @@ html(lang="en")
 		//- Invoker Commands(commandfor/command)でモーダルとして開く。JS不要
 		//- 未対応のブラウザでは popovertarget が効き、(背後を操作できる)ポップオーバーとして開く
 		//- closedby="any" で外側クリックでも閉じる(未対応ブラウザでもESCと×ボタンで閉じられる)
-		dialog#avatar-zoom.avatar-modal(popover, closedby="any", aria-label="Illustration")
+		dialog#avatar-zoom.avatar-modal(popover, closedby="any", aria-labelledby="avatar-art")
 			//- 絵(image/header.svg)は modal.styl で背景として読み込む
-			.avatar-modal-frame(role="img", aria-label=ART_ALT)
-			button.avatar-modal-close(type="button", commandfor="avatar-zoom", command="close", popovertarget="avatar-zoom", popovertargetaction="hide", aria-label="Close") ×
+			#avatar-art.avatar-modal-frame
+				div(lang="en", role="img", aria-label=ART_ALT)
+				div(lang="ja", role="img", aria-label=ART_ALT_JA)
+			button.avatar-modal-close(type="button", commandfor="avatar-zoom", command="close", popovertarget="avatar-zoom", popovertargetaction="hide")
+				span(aria-hidden="true") ×
+				span.visually-hidden
+					+t("Close", "閉じる")

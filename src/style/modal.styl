@@ -47,6 +47,10 @@ fade = opacity .2s ease
 	// 絵なので強制カラーモードでも色を変えない(SVGの中身にも同じ指定がある)
 	forced-color-adjust: none
 
+	// 絵の説明だけを持つ要素(言語ごとに1つ)。絵と同じ大きさにしておく
+	> *
+		block-size: 100%
+
 .avatar-modal-close
 	position: fixed
 	inset-block-start: calc(1rem + env(safe-area-inset-top, 0px))
@@ -61,6 +65,6 @@ fade = opacity .2s ease
 		outline-color: #fff
 		border-radius: .25rem
 
-// モーダル表示中はテーマ切替を隠す(×ボタンと重なるため)
-html:has(.avatar-modal:is([open], :popover-open)) .theme-toggle-label
+// モーダル表示中は右上の切替ボタンを隠す(×ボタンと重なるため)
+html:has(.avatar-modal:is([open], :popover-open)) .toggle-label
 	visibility: hidden

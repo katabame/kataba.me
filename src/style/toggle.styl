@@ -1,0 +1,89 @@
+// 右上の切替ボタン(言語・テーマ)。JSを使わず、チェックボックスの状態を html:has() で見て切り替える。
+//   --end: 画面端からの位置 / --inline: 幅
+.lang-toggle
+	--end: 4.75rem
+	--inline: 4.5rem
+
+.theme-toggle
+	--end: 1.5rem
+	--inline: 2.5rem
+
+// ボタン(label)の位置と大きさ。チェックボックスも同じ場所に重ねて置き、
+// Tabでフォーカスしたときにページが別の位置(本来の配置先)へスクロールしないようにする
+.toggle-checkbox, .toggle-label
+	position: fixed
+	inset-block-start: 1.5rem
+	inset-inline-end: var(--end)
+	inline-size: var(--inline)
+	block-size: 2.5rem
+
+.toggle-checkbox
+	margin: 0
+	opacity: 0
+	pointer-events: none
+
+.toggle-label
+	display: grid
+	place-items: center
+	// 強制カラーモードでだけ見える枠線(social.styl の .button と同じ)
+	border: 1px solid transparent
+	border-radius: 1.25rem
+	background: var(--surface)
+	color: var(--text)
+	cursor: pointer
+	box-shadow: 0 2px 8px rgb(0 0 0 / .15)
+	transition: background .3s ease, color .3s ease, scale .2s ease, box-shadow .2s ease
+	z-index: 100
+
+	@media (hover: hover)
+		&:hover
+			scale: 1.12
+			box-shadow: 0 4px 14px rgb(0 0 0 / .25)
+
+	// 押している間は :hover にも当たるので、後に書いて優先させる
+	&:active
+		scale: .94
+
+// フォーカスされるのは透明なチェックボックスなので、枠は見えているラベルの方に描く
+// (base.styl の :focus-visible は当たらないので、同じ色・太さをここでも指定する)
+.toggle-checkbox:focus-visible + .toggle-label
+	outline: 3px solid var(--red)
+	outline-offset: 3px
+
+// テーマ: 太陽と月を同じ位置に重ね、表示中のテーマに合わない方を透明にする
+// (light-dark() は color-scheme に従うので、OSの設定にもトグルにも追従する。色の定義は @color.styl)
+.toggle-label.theme-toggle
+	font-size: 1.25rem
+
+	svg
+		grid-area: 1 / 1
+		inline-size: 1em
+		block-size: 1em
+		transition: color .3s ease
+
+	.icon-sun
+		color: light-dark(var(--sun), transparent)
+	.icon-moon
+		color: light-dark(transparent, var(--moon))
+
+// 言語: 「EN JA」を並べ、表示中の方を太字にする
+.toggle-label.lang-toggle
+	grid-template-columns: 1fr 1fr
+	padding-inline: .5rem
+	font-size: .875rem
+
+.lang-en, .lang-ja
+	opacity: .65
+
+html:not(:has(#lang-toggle:checked)) .lang-en, html:has(#lang-toggle:checked) .lang-ja
+	opacity: 1
+	font-weight: 800
+
+// 文言は英語と日本語の両方が HTML にあり(index.pug の +t)、選んでいない方を消す。読み上げからも消える
+html:not(:has(#lang-toggle:checked)) body [lang="ja"], html:has(#lang-toggle:checked) body [lang="en"]
+	display: none
+
+// 幅も高さも小さい画面では、中央のアバターが言語の切替に重なるので、その分だけ上を空ける
+@media (width < 34rem) and (height < 41rem)
+	body:has(.lang-toggle)
+		padding-block-start: 5.5rem
