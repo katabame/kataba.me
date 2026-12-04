@@ -9,6 +9,7 @@
 * `scripts/optimize-css-art.mjs` for optimize CSS art
 * [Smooth shadow generator](https://smoothshadows.com) for calculate layered shadow
 * [Mulish](https://github.com/googlefonts/mulish) for font (SIL Open Font License 1.1, see `src/font/Mulish/OFL.txt`)
+* [M PLUS Rounded 1c](https://fonts.google.com/specimen/M+PLUS+Rounded+1c) for Japanese font (SIL Open Font License 1.1, see `src/font/M_PLUS_Rounded_1c/OFL.txt`)
 * [Font Awesome Free](https://fontawesome.com) for social icons (CC BY 4.0)
 * [Can I use...](https://caniuse.com) for browser support check
 * Chrome / Firefox / [Ladybird](https://ladybird.org) / Safari for browser testing
@@ -58,6 +59,7 @@ SNSリンクは `src/links.json` にあり、トップページ(`.pugrc.cjs` 経
   - `src/image/avatar-art.svg`, `src/image/header.svg`(CSS art)
   - `src/image/avatar.png`, `src/image/apple-touch-icon.png`, `static/favicon.ico`, `static/ogp.jpg`
 - Font: Mulish — SIL Open Font License 1.1 (`src/font/Mulish/OFL.txt`)
+- Font: M PLUS Rounded 1c — SIL Open Font License 1.1 (`src/font/M_PLUS_Rounded_1c/OFL.txt`)
 - Icons: Font Awesome Free — CC BY 4.0
 
 コードは MIT ライセンスです。イラスト(kuropapu さん作)と、それをもとに作った画像・CSSアートは MIT の対象外で、権利は作者に帰属します。

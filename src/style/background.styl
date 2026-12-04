@@ -1,7 +1,8 @@
 body
 	background: var(--bg)
 	color: var(--text)
-	font-family: 'Mulish', system-ui, sans-serif
+	// 英数字は Mulish、Mulish に無い日本語は M PLUS Rounded 1c になる
+	font-family: 'Mulish', 'M PLUS Rounded 1c', system-ui, sans-serif
 	transition: background .3s ease, color .3s ease
 
 // 背景で浮かび上がる丸(マークアップは src/_pug/circles.pug の +circles。数を変えるときは両方直す)

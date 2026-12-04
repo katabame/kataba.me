@@ -56,6 +56,8 @@ npm run optimize:art -- <in> <out> --tolerance=6   # CSS アートの軽量化(R
 - **テーマ切替:** トグルのオンは「OS の設定と反対のテーマ」を意味する(`color-scheme` を反転)。アイコンは太陽と月を重ね、`light-dark()` で合わない方を透明にしている。
 - **言語切替:** 英語と日本語の文言を両方 HTML に入れ(`index.pug` の `+t(en, ja)`)、`#lang-toggle` の状態で片方を `display: none` にする(`toggle.styl`)。ページは分けない(ユーザーの意向)。
   - `aria-label` は切り替えられないので、読み上げ名は `.visually-hidden` の中に `+t` で書く。
+- **フォント:** 英数字は Mulish、日本語は M PLUS Rounded 1c。配信するのは、`scripts/subset-fonts.sh` で TTF から必要な文字だけ抜き出した woff2。
+  - `index.pug` の日本語を変えたら作り直す。入っていない漢字は、閲覧環境のフォントで表示される。
 - **アクセシビリティ:**
   - 絵(アバター、リング、拡大表示の枠)には `forced-color-adjust: none` を付ける。強制カラーモードではグラデーションが取り除かれ、CSS アートが消えるため。
   - ボタンには `border: 1px solid transparent` を付ける(強制カラーモードでだけ枠線として見える)。
