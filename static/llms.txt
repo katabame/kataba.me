@@ -1,0 +1,15 @@
+# kataba.me
+
+> Personal website of katabame Ayame (a.k.a. Miaya). CSS Nerd, Living on the Edge.
+
+The site is a single page, available in English and Japanese, built with HTML and CSS only (no JavaScript). The illustrations on it are CSS art.
+
+## Links
+
+- [X (Twitter)](https://x.com/katabame): @katabame
+- [Steam](https://steamcommunity.com/id/katabame): id/katabame
+- [GitHub](https://github.com/katabame): @katabame
+
+## Source
+
+- [katabame/kataba.me](https://github.com/katabame/kataba.me): source code of this website

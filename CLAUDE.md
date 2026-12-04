@@ -37,10 +37,11 @@ npm run optimize:art -- <in> <out> --tolerance=6   # CSS アートの軽量化(R
   - `circles.pug`: `+circles`。
   - **`include` は中身をそのまま埋め込むので、中のパスは読み込む側のページ(`src/*.pug`)からの相対で書く。**
 - `src/links.json`: SNS リンク。Pug(`.pugrc.cjs` の `locals`)と curl 向けの表示(`functions/_middleware.js`)の両方で使う。
+- `static/llms.txt`: AI 向けのサイト概要。SNS リンクは手書きなので、`links.json` や自己紹介を変えたらここも直す。
 - `src/style/_apply.styl`: スタイルの入口。後述のカスケードレイヤーに、各ファイルを明示して割り当てる。
 - `src/image/avatar-art.svg`、`header.svg`: CSS アート(1px 高の `linear-gradient` を縦に並べ、SVG の `foreignObject` に入れたもの)。
 - `functions/_middleware.js`: curl / Wget / HTTPie / xh / PowerShell からの `/` に、色付きテキストを返す(`?plain` で色なし)。
-- `static/`: そのまま `dist/` 直下にコピーされる(`_headers`、`_routes.json`、`robots.txt`、`favicon.ico`、`ogp.jpg`)。
+- `static/`: そのまま `dist/` 直下にコピーされる(`_headers`、`_routes.json`、`robots.txt`、`llms.txt`、`favicon.ico`、`ogp.jpg`)。
 
 ## スタイルの決まりごと
 
