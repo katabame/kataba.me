@@ -22,6 +22,7 @@ npm run develop                          # 開発サーバー(index と 404 の�
 npm run build                            # dist/ を空にしてからビルドし、static/ をコピーする
 npm run build -- --dist-dir <dir>        # 出力先を変える(確認用のビルドはスクラッチ領域などに出す)
 npm run optimize:art -- <in> <out> --tolerance=6   # CSS アートの軽量化(README 参照)
+sh scripts/subset-fonts.sh               # 配信用フォント(woff2)の作り直し(fonttools が必要)
 ```
 
 - Node は 22 以上(`.node-version` は Cloudflare Pages 用)。
@@ -38,6 +39,8 @@ npm run optimize:art -- <in> <out> --tolerance=6   # CSS アートの軽量化(R
   - **`include` は中身をそのまま埋め込むので、中のパスは読み込む側のページ(`src/*.pug`)からの相対で書く。**
 - `src/links.json`: SNS リンク。Pug(`.pugrc.cjs` の `locals`)と curl 向けの表示(`functions/_middleware.js`)の両方で使う。
 - `static/llms.txt`: AI 向けのサイト概要。SNS リンクは手書きなので、`links.json` や自己紹介を変えたらここも直す。
+- `src/font/`: フォントごとに、元の TTF・配信用の woff2・`@font-face` を書いた `_apply.styl`。
+  - 使っていないウェイトや斜体の TTF も、今後のために残している(ユーザーの意向)。消すことを提案しない。
 - `src/style/_apply.styl`: スタイルの入口。後述のカスケードレイヤーに、各ファイルを明示して割り当てる。
 - `src/image/avatar-art.svg`、`header.svg`: CSS アート(1px 高の `linear-gradient` を縦に並べ、SVG の `foreignObject` に入れたもの)。
 - `functions/_middleware.js`: curl / Wget / HTTPie / xh / PowerShell からの `/` に、色付きテキストを返す(`?plain` で色なし)。
@@ -83,6 +86,7 @@ npm run optimize:art -- <in> <out> --tolerance=6   # CSS アートの軽量化(R
 - Parcel 経由でだけ出る不具合がある。Parcel は描画の前に依存関係の解析(deps-resolver)を行うので、CLI で通っても Parcel で止まることがある。
   - 過去の例: 0.5.0 のパースキャッシュの不具合、0.5.1 のブロックのない `@layer` の不具合。
   - フォークの不具合を見つけたら、kataba.me 側では回避策を入れ、ユーザーに修正用のハンドオフ(再現手順・原因・修正方針・テスト・完了条件)を渡す。
+- `for` の行にハッシュを直接書くと(`for k, v in { a: 1 }`)構文エラーになる。本家 Stylus でも同じなので、いったん変数に入れる。
 - `.pugrc.cjs` は CommonJS で書く。`.mjs` だと Parcel が実験的な ES モジュール読み込みを使う。
 
 ## Cloudflare Pages
@@ -107,8 +111,12 @@ npm run optimize:art -- <in> <out> --tolerance=6   # CSS アートの軽量化(R
     - 動きを止めるには、プロフィールの `user.js` に `user_pref("ui.prefersReducedMotion", 1);` を書く。
   - Ladybird: `ladybird --headless=screenshot --temporary-profile --window-width W --window-height H --screenshot-delay 3 --screenshot-path <png> <url>`
     - 操作が必要なときは、`/opt/ladybird/bin/ladybird-driver --headless --port 9515` を起動し、W3C WebDriver で操作する。
+- ヘッドレスでの注意:
+  - Chrome はホバーできない端末として動く(`(hover: hover)` に当たらない)。ホバーを確かめるときは `--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4` を付ける。
+  - Firefox はキー入力が届かず、フォーカス枠も描かれない。フォーカスの見た目は Chrome(CDP の `Input.dispatchKeyEvent`)と Ladybird で確かめる。クリックは `--remote-debugging-port` の WebDriver BiDi で操作できる。
 - 見た目を変えないつもりの変更は、「視差効果を減らす」設定で動きを止め、本番(https://kataba.me)と手元のビルドのスクリーンショットを画素単位で比べる(`magick compare -metric AE`)。
-  - 比べる状態: 通常 / ダーク / テーマ切替オン / モーダル表示中 / 404 / 印刷
+  - 比べる状態: 通常 / ダーク / テーマ切替オン / 言語切替オン(日本語) / モーダル表示中 / 404 / 印刷
+  - CSS のファイル名は、本番では `repo.<hash>.css`、手元では `kataba.me.<hash>.css` になる(Parcel がプロジェクトのフォルダ名を使う。Cloudflare Pages では `repo`)。名前ではなく中身で比べる。
 - ヘッドレス Chrome の仮想時間ではトランジションが進まない。途中の値で止まるので、状態を比べるときは注入した CSS で `transition: none` にする。
 
 ## Git
