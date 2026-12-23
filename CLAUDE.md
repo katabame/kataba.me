@@ -23,6 +23,7 @@ npm run build                            # dist/ を空にしてからビルド�
 npm run build -- --dist-dir <dir>        # 出力先を変える(確認用のビルドはスクラッチ領域などに出す)
 npm run optimize:art -- <in> <out> --tolerance=6   # CSS アートの軽量化(README 参照)
 sh scripts/subset-fonts.sh               # 配信用フォント(woff2)の作り直し(fonttools が必要)
+node scripts/terminal-icon.mjs           # curl 向けアイコンのデータの作り直し(ImageMagick が必要)
 ```
 
 - Node は 22 以上(`.node-version` は Cloudflare Pages 用)。
@@ -44,6 +45,8 @@ sh scripts/subset-fonts.sh               # 配信用フォント(woff2)の作り
 - `src/style/_apply.styl`: スタイルの入口。後述のカスケードレイヤーに、各ファイルを明示して割り当てる。
 - `src/image/avatar-art.svg`、`header.svg`: CSS アート(1px 高の `linear-gradient` を縦に並べ、SVG の `foreignObject` に入れたもの)。
 - `functions/_middleware.js`: curl / Wget / HTTPie / xh / PowerShell からの `/` に、色付きテキストを返す(`?plain` で色なし)。
+  - 色付きではアイコン(`▀` を24ビットカラーで塗った絵)、`?plain` ではカタバミの ASCII ロゴを左に置く。
+  - アイコンのデータ `src/image/avatar-terminal.json` は、`scripts/terminal-icon.mjs` が `avatar.png` から作る生成物。手で編集しない。
 - `static/`: そのまま `dist/` 直下にコピーされる(`_headers`、`_routes.json`、`robots.txt`、`llms.txt`、`favicon.ico`、`ogp.jpg`)。
 
 ## スタイルの決まりごと
@@ -118,6 +121,8 @@ sh scripts/subset-fonts.sh               # 配信用フォント(woff2)の作り
   - 比べる状態: 通常 / ダーク / テーマ切替オン / 言語切替オン(日本語) / モーダル表示中 / 404 / 印刷
   - CSS のファイル名は、本番では `repo.<hash>.css`、手元では `kataba.me.<hash>.css` になる(Parcel がプロジェクトのフォルダ名を使う。Cloudflare Pages では `repo`)。名前ではなく中身で比べる。
 - ヘッドレス Chrome の仮想時間ではトランジションが進まない。途中の値で止まるので、状態を比べるときは注入した CSS で `transition: none` にする。
+- curl 向けの表示(`functions/_middleware.js`)は、ビルドの対象外。JSON の import に `with { type: "json" }` を付けたコピーを Node で読み込み、UA を `curl/…` にした `Request` を `onRequest` に渡して確かめる。
+  - 端末での見え方は、専用のソケットの tmux(`tmux -u -L <名前> -f /dev/null`)の中で応答を `cat` し、`capture-pane -e -p` で取り込んで確かめる。
 
 ## Git
 

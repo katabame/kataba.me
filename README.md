@@ -21,8 +21,15 @@
 
 ## Terminal view
 `curl kataba.me` などのコマンドラインのクライアント(curl / Wget / HTTPie / xh / PowerShell)でアクセスすると、
-`functions/_middleware.js` がロゴとリンクを色付きのテキストで返します。
-`curl kataba.me/?plain` のように `?plain` を付けると、色(ANSIエスケープ)なしのテキストになります。
+`functions/_middleware.js` がアイコンとリンクを色付きのテキストで返します。
+`curl kataba.me/?plain` のように `?plain` を付けると、色(ANSIエスケープ)なしのテキストになります(アイコンの代わりにカタバミのロゴを出します)。
+
+アイコンは、半角ブロック文字「▀」の上半分を文字色、下半分を背景色(24ビットカラー)で塗り、1文字で縦2ドットを描いています。
+24ビットカラーに対応していない端末では色が正しく出ません。また、文字幅が曖昧な文字(East Asian Ambiguous)を全角として扱う設定の端末では、
+絵が横に伸びて崩れます。そのときは `?plain` を使ってください。
+
+アイコンのデータ(`src/image/avatar-terminal.json`)は、`src/image/avatar.png` を 40×40 ドットに縮小し、円形に切り抜いたものです。
+`avatar.png` を差し替えたら、`node scripts/terminal-icon.mjs` で作り直してください(ImageMagick が必要です)。
 
 ## CSS art
 `src/image/avatar-art.svg`(アバター)と `src/image/header.svg`(拡大表示)は、1px高の `linear-gradient` を縦に並べたCSSアートです。
@@ -58,8 +65,9 @@ SNSリンクは `src/links.json` にあり、トップページ(`.pugrc.cjs` 経
   All rights belong to the artist. Do not reuse, modify or redistribute them without permission.
   - `src/image/avatar-art.svg`, `src/image/header.svg`(CSS art)
   - `src/image/avatar.png`, `src/image/apple-touch-icon.png`, `static/favicon.ico`, `static/ogp.jpg`
+  - `src/image/avatar-terminal.json`(terminal icon data)
 - Font: Mulish — SIL Open Font License 1.1 (`src/font/Mulish/OFL.txt`)
 - Font: M PLUS Rounded 1c — SIL Open Font License 1.1 (`src/font/M_PLUS_Rounded_1c/OFL.txt`)
 - Icons: Font Awesome Free — CC BY 4.0
 
-コードは MIT ライセンスです。イラスト(kuropapu さん作)と、それをもとに作った画像・CSSアートは MIT の対象外で、権利は作者に帰属します。
+コードは MIT ライセンスです。イラスト(kuropapu さん作)と、それをもとに作った画像・CSSアート・curl 向けのアイコンのデータは MIT の対象外で、権利は作者に帰属します。
