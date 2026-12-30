@@ -23,7 +23,7 @@ npm run build                            # dist/ を空にしてからビルド�
 npm run build -- --dist-dir <dir>        # 出力先を変える(確認用のビルドはスクラッチ領域などに出す)
 npm run optimize:art -- <in> <out> --tolerance=6   # CSS アートの軽量化(README 参照)
 sh scripts/subset-fonts.sh               # 配信用フォント(woff2)の作り直し(fonttools が必要)
-node scripts/terminal-icon.mjs           # curl 向けアイコンのデータの作り直し(ImageMagick が必要)
+node scripts/terminal-icon.mjs           # curl 向けアイコンのデータの作り直し(ImageMagick と Chrome が必要)
 ```
 
 - Node は 22 以上(`.node-version` は Cloudflare Pages 用)。
@@ -45,8 +45,8 @@ node scripts/terminal-icon.mjs           # curl 向けアイコンのデータ�
 - `src/style/_apply.styl`: スタイルの入口。後述のカスケードレイヤーに、各ファイルを明示して割り当てる。
 - `src/image/avatar-art.svg`、`header.svg`: CSS アート(1px 高の `linear-gradient` を縦に並べ、SVG の `foreignObject` に入れたもの)。
 - `functions/_middleware.js`: curl / Wget / HTTPie / xh / PowerShell からの `/` に、色付きテキストを返す(`?plain` で色なし)。
-  - 色付きではアイコン(`▀` を24ビットカラーで塗った絵)、`?plain` ではカタバミの ASCII ロゴを左に置く。
-  - アイコンのデータ `src/image/avatar-terminal.json` は、`scripts/terminal-icon.mjs` が `avatar.png` から作る生成物。手で編集しない。
+  - 色付きではアイコン(1文字を 2×2 に分けたブロック文字を、24ビットカラーで塗った絵)、`?plain` ではカタバミの ASCII ロゴを左に置く。
+  - アイコンのデータ `src/image/avatar-terminal.json` は、`scripts/terminal-icon.mjs` が `avatar-art.svg` から作る生成物(セルごとの文字・文字色・背景色)。手で編集しない。
 - `static/`: そのまま `dist/` 直下にコピーされる(`_headers`、`_routes.json`、`robots.txt`、`llms.txt`、`favicon.ico`、`ogp.jpg`)。
 
 ## スタイルの決まりごと

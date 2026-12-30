@@ -24,12 +24,13 @@
 `functions/_middleware.js` がアイコンとリンクを色付きのテキストで返します。
 `curl kataba.me/?plain` のように `?plain` を付けると、色(ANSIエスケープ)なしのテキストになります(アイコンの代わりにカタバミのロゴを出します)。
 
-アイコンは、半角ブロック文字「▀」の上半分を文字色、下半分を背景色(24ビットカラー)で塗り、1文字で縦2ドットを描いています。
+アイコンは、1文字を縦2×横2に分けたブロック文字(▘▞▙ など)を文字色と背景色(24ビットカラー)で塗り、1文字に4ドットを描いています。
+1文字に使える色は2色だけなので、4ドットの2色への分け方は、誤差が一番小さくなるものを前もって選んでいます。
 24ビットカラーに対応していない端末では色が正しく出ません。また、文字幅が曖昧な文字(East Asian Ambiguous)を全角として扱う設定の端末では、
-絵が横に伸びて崩れます。そのときは `?plain` を使ってください。
+一部の文字(▀▄▌█)だけが2文字分の幅になり、絵が崩れます。そのときは `?plain` を使ってください。
 
-アイコンのデータ(`src/image/avatar-terminal.json`)は、`src/image/avatar.png` を 40×40 ドットに縮小し、円形に切り抜いたものです。
-`avatar.png` を差し替えたら、`node scripts/terminal-icon.mjs` で作り直してください(ImageMagick が必要です)。
+アイコンのデータ(`src/image/avatar-terminal.json`)は、CSS アートのアバター(`src/image/avatar-art.svg`)を Chrome で描いて 80×40 ドットに縮小し、円形に切り抜いたものです。
+アバターの絵を差し替えたら、`node scripts/terminal-icon.mjs` で作り直してください(ImageMagick と Google Chrome が必要です)。
 
 ## CSS art
 `src/image/avatar-art.svg`(アバター)と `src/image/header.svg`(拡大表示)は、1px高の `linear-gradient` を縦に並べたCSSアートです。
